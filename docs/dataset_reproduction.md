@@ -51,9 +51,3 @@ python tools/train.py -c configs/rtdetrv2/rtdetrv2_r18vd_36e_llvip_msgc.yml \
 python tools/train.py -c configs/rtdetrv2/rtdetrv2_r18vd_36e_llvip_msgc.yml \
   -r /path/to/llvip_checkpoint.pth -d cuda --test-only
 ```
-
-The public 36-epoch configuration uses a learning-rate milestone of 26 and an
-augmentation policy transition at 27. The archived LLVIP run ended after 21
-epochs and its complete launch configuration was not preserved; these later
-schedule settings are explicit reproduction defaults, not a verified record of
-that run.
