@@ -97,5 +97,4 @@ python tools/train.py -c configs/rtdetrv2/rtdetrv2_r18vd_24e_flir3c_msgc.yml \
   -u val_dataloader.dataset.root=data/flir_noise_rgb_s1 val_dataloader.dataset.image_ext=.png
 ```
 
-Patch counts are fixed rather than image-area percentages. The manifest records
-the actual covered fraction for each image.
+The three occlusion levels correspond to 5%, 10%, and 15% coverage of a 640×512 image. The manifest records the covered fraction for each image.
