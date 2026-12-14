@@ -1,0 +1,32 @@
+__include__: ['./rtdetrv2_r18vd_24e_flir3c_msgc.yml']
+
+output_dir: ./output/rtdetrv2_r18vd_36e_llvip_msgc
+num_classes: 1
+epoches: 36
+
+lr_scheduler:
+  milestones: [26]
+  gamma: 0.1
+
+train_dataloader:
+  dataset:
+    root: ./data/llvip
+    split: train
+    visible_dir: visible
+    infrared_dir: infrared
+    label_dir: labels_rtdetr
+    image_ext: .jpg
+    class_names: ['person']
+    transforms:
+      policy:
+        epoch: 27
+
+val_dataloader:
+  dataset:
+    root: ./data/llvip
+    split: test
+    visible_dir: visible
+    infrared_dir: infrared
+    label_dir: labels_rtdetr
+    image_ext: .jpg
+    class_names: ['person']

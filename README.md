@@ -38,9 +38,9 @@ The manuscript reports the following MSGR-Net results with a dual-stream ResNet-
 | --- | ---: | ---: | ---: |
 | FLIR | 84.3 | 45.6 | 47.4 |
 | M3FD | 88.6 | — | 62.0 |
-| LLVIP | 96.6 | — | 67.9 |
+| LLVIP | 96.5 | — | 67.9 |
 
-FLIR values are three-run means, with model selection on its test split. M3FD values use the `all` split (training and test images). LLVIP mAP50 and mAP are the best recorded values from different epochs.
+FLIR values are three-run means, with model selection on its test split. M3FD values use the `all` split (training and test images).
 
 Controlled analyses include component removal, graph operators and topology, backbone transfer, and test-time modality corruption. Results from different data splits or model-selection protocols should not be directly compared.
 
@@ -63,7 +63,7 @@ data/flir/
 └── labels/{train,val}/
 ```
 
-The default label order is `person`, `car`, `bicycle`; update the dataset configuration for other datasets. Download the RT-DETRv2 ResNet-18 COCO initialization with `bash scripts/download_r18_coco_pretrained.sh`. Dataset files and model weights are not distributed in this repository.
+The default label order is `person`, `car`, `bicycle`; update the dataset configuration for other datasets. The provided training command initializes from COCO-pretrained RT-DETRv2 ResNet-18 detector weights, not solely ImageNet backbone weights; download them with `bash scripts/download_r18_coco_pretrained.sh`. Dataset files and model weights are not distributed in this repository.
 
 ## Training & Evaluation
 
@@ -79,6 +79,8 @@ python -m unittest discover -s tests -v
 ```
 
 See [ablation options](docs/ablation_options.md) for component, graph, backbone and corruption settings. [YOLO-RGBT integration](experiments/yolo_rgbt/README.md) describes the external-fork dependency and separate initialization policies. Real-data training and evaluation should be verified in the target environment; synthetic smoke tests do not establish training reproducibility.
+
+For M3FD and LLVIP data layouts and training/evaluation commands, see [dataset reproduction](docs/dataset_reproduction.md).
 
 ## Citation
 

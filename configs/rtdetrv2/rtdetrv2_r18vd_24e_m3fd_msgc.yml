@@ -1,0 +1,24 @@
+__include__: ['./rtdetrv2_r18vd_24e_flir3c_msgc.yml']
+
+output_dir: ./output/rtdetrv2_r18vd_24e_m3fd_msgc
+num_classes: 6
+
+train_dataloader:
+  dataset:
+    root: ./data/M3FD
+    split: train
+    visible_dir: Vis
+    infrared_dir: Ir
+    label_dir: labels_rtdetr
+    image_ext: .png
+    class_names: ['People', 'Car', 'Bus', 'Motorcycle', 'Lamp', 'Truck']
+
+val_dataloader:
+  dataset:
+    root: ./data/M3FD
+    split: test
+    visible_dir: Vis
+    infrared_dir: Ir
+    label_dir: labels_rtdetr
+    image_ext: .png
+    class_names: ['People', 'Car', 'Bus', 'Motorcycle', 'Lamp', 'Truck']

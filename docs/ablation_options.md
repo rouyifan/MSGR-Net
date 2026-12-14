@@ -39,17 +39,12 @@ python tools/train.py -c configs/rtdetrv2/rtdetrv2_r18vd_24e_flir3c_msgc.yml \
 
 For a component ablation combine the relevant switches. `direct` retains the
 grouped modality weights but removes the base fusion and rho paths entirely.
-The output is mathematically identical to the original direct-output ablation,
-but its parameter count and inference cost reflect the pruned implementation.
 The `avg_max` setting is a compact spatial-only control, not the dense-node
 ablation. `dense_tensor` aligns each feature map to the P4 spatial size by a
 1x1 convolution and pooling/interpolation, applies RGT to the six aligned
 tensor nodes, and averages spatially after graph reasoning. It supports the
 original six-node graph operator only.
 
-The released implementation removes unused base and rho modules in direct
-mode. The original direct-output implementation still constructed those paths,
-so its old parameter counts and random initialization sequence need not match.
 The eight-node setting requires the ResNet-18 MSGC backbone and keeps the
 detector inputs at P3/P4/P5. The P2 node provides graph context only.
 
