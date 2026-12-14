@@ -32,7 +32,17 @@ GRC predicts group-wise modality weights and combines the weighted candidate wit
 
 ## Main Results
 
-Experiments cover FLIR, M3FD, and LLVIP using COCO-style AP, AP50, and AP75. Controlled analyses include component removal, graph operators and topology, backbone transfer, and test-time modality corruption. Quantitative results and their evaluation protocols will be provided with the paper; results from different data splits or model-selection protocols should not be directly compared.
+The manuscript reports the following MSGR-Net results with a dual-stream ResNet-18 backbone (percent):
+
+| Dataset | mAP50 | mAP75 | mAP |
+| --- | ---: | ---: | ---: |
+| FLIR | 84.3 | 45.6 | 47.4 |
+| M3FD | 88.6 | — | 62.0 |
+| LLVIP | 96.6 | — | 67.9 |
+
+FLIR values are the manuscript's three-run means; model selection used its test split. M3FD values are from the saved `all` evaluation, which includes training images, and must **not** be interpreted as independent test-set results. LLVIP training was interrupted after 21 epochs of a planned 36; its saved best-mAP checkpoint log reports 96.49 mAP50, whereas the manuscript table reports 96.6. These protocol and checkpoint differences require reconciliation before direct comparisons.
+
+Controlled analyses include component removal, graph operators and topology, backbone transfer, and test-time modality corruption. Results from different data splits or model-selection protocols should not be directly compared.
 
 ## Getting Started
 
