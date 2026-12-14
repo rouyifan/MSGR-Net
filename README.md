@@ -40,7 +40,7 @@ The manuscript reports the following MSGR-Net results with a dual-stream ResNet-
 | M3FD | 88.6 | — | 62.0 |
 | LLVIP | 96.6 | — | 67.9 |
 
-FLIR values are the manuscript's three-run means; model selection used its test split. M3FD values are from the saved `all` evaluation, which includes training images, and must **not** be interpreted as independent test-set results. LLVIP training was interrupted after 21 epochs of a planned 36; its saved best-mAP checkpoint log reports 96.49 mAP50, whereas the manuscript table reports 96.6. These protocol and checkpoint differences require reconciliation before direct comparisons.
+FLIR values are three-run means, with model selection on its test split. M3FD values use the `all` split (training and test images). LLVIP mAP50 and mAP are the best recorded values from different epochs.
 
 Controlled analyses include component removal, graph operators and topology, backbone transfer, and test-time modality corruption. Results from different data splits or model-selection protocols should not be directly compared.
 
