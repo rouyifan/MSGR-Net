@@ -18,8 +18,7 @@ data/M3FD/
 ├── Ir/                  # infrared PNG images
 └── labels_rtdetr/
     ├── train/           # training annotations
-    ├── test/            # held-out annotations
-    └── all/             # optional annotations for all images
+    └── test/            # held-out annotations
 ```
 
 Class order: `People`, `Car`, `Bus`, `Motorcycle`, `Lamp`, `Truck`.
@@ -32,11 +31,7 @@ python tools/train.py -c configs/rtdetrv2/rtdetrv2_r18vd_24e_m3fd_msgc.yml \
   -r /path/to/m3fd_checkpoint.pth -d cuda --test-only
 ```
 
-Both commands use `test` for evaluation by default. The historical manuscript
-result used the optional `all` label directory, containing training and test
-images. To evaluate that same scope explicitly, append
-`-u val_dataloader.dataset.split=all` to the evaluation command. The `all`
-scope is not an independent test set.
+Both commands use `test` for evaluation by default.
 
 ## LLVIP
 
