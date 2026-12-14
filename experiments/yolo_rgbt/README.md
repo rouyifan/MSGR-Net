@@ -1,5 +1,4 @@
-# YOLOv11-RGBT midfusion experiments
-
+# MSGR Integration with YOLO-RGBT
 The files in this directory are distributed under [AGPL-3.0](LICENSE-AGPL-3.0.txt); configurations are adapted from YOLOv11-RGBT.
 
 These adapters require the upstream [YOLOv11-RGBT](https://github.com/wandahangFY/YOLOv11-RGBT)
@@ -17,9 +16,7 @@ python experiments/yolo_rgbt/train.py --family v11s --fusion msgr --data /path/t
 Set `--fusion baseline` to run the corresponding unmodified midfusion layout;
 use the same training settings and initialization for each paired comparison.
 V5s is initialized from scratch; V11s transfers compatible COCO backbone and
-neck/head tensors as in the experiment. The new adapter is integrated with the
-compact public implementation, so old research checkpoints may need key
-conversion and must not be assumed interchangeable.
+neck/head tensors as in the experiment. Use checkpoints matching the corresponding model configuration and MSGR adapter. Checkpoints from earlier implementations may require parameter-key conversion.
 
 The scripts use 300 epochs and can be changed via `--epochs`, with 16 image
 batch size, SGD, linear decay and synchronized six-channel data augmentation as
