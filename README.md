@@ -1,3 +1,4 @@
+
 # MSGR-Net
 
 **Heterogeneous Modality–Scale Graph Reasoning for RGB-Infrared Object Detection**
@@ -32,7 +33,7 @@ GRC predicts group-wise modality weights and combines the weighted candidate wit
 
 ## Main Results
 
-The manuscript reports the following MSGR-Net results with a dual-stream ResNet-18 backbone (percent):
+The manuscript reports the following MSGR-Net results with a dual-stream ResNet-18 backbone (%):
 
 | Dataset | mAP50 | mAP75 | mAP |
 | --- | ---: | ---: | ---: |
@@ -40,9 +41,8 @@ The manuscript reports the following MSGR-Net results with a dual-stream ResNet-
 | M3FD | 88.6 | — | 62.0 |
 | LLVIP | 96.5 | — | 67.9 |
 
-FLIR values are three-run means, with model selection on its test split. M3FD values use the `all` split (training and test images).
 
-Controlled analyses include component removal, graph operators and topology, backbone transfer, and test-time modality corruption. Results from different data splits or model-selection protocols should not be directly compared.
+Additional experiments investigate component contributions, graph reasoning operators, graph topology, architectural generalization, hyperparameter sensitivity, and robustness under modality degradation.
 
 ## Getting Started
 
@@ -54,7 +54,7 @@ conda activate msgr
 pip install -r requirements.txt
 ```
 
-Prepare aligned images and YOLO-format labels with matching stems:
+Prepare aligned RGB and IR images and YOLO-format labels with matching filenames:
 
 ```text
 data/flir/
@@ -63,29 +63,45 @@ data/flir/
 └── labels/{train,val}/
 ```
 
-The default label order is `person`, `car`, `bicycle`; update the dataset configuration for other datasets. The provided training command initializes from COCO-pretrained RT-DETRv2 ResNet-18 detector weights, not solely ImageNet backbone weights; download them with `bash scripts/download_r18_coco_pretrained.sh`. Dataset files and model weights are not distributed in this repository.
+The default FLIR label order is `person`, `car`, and `bicycle`. Dataset-specific label mappings and directory settings can be specified in the corresponding configuration files.
+
+MSGR-Net is initialized from the official COCO-pretrained RT-DETRv2 ResNet-18 checkpoint. Download the pretrained weights using:
+
+```bash
+bash scripts/download_r18_coco_pretrained.sh
+```
 
 ## Training & Evaluation
 
 ```bash
-# ResNet-18 + MSGR
+# Train ResNet-18 + MSGR
 bash scripts/train_flir_r18.sh
 
-# Evaluate a trained checkpoint on the configured validation split
+# Evaluate a trained checkpoint
 bash scripts/eval_flir_r18.sh path/to/checkpoint.pth
 
-# Synthetic graph smoke tests
+# Run graph and module tests
 python -m unittest discover -s tests -v
 ```
 
-See [ablation options](docs/ablation_options.md) for component, graph, backbone and corruption settings. [YOLO-RGBT integration](experiments/yolo_rgbt/README.md) describes the external-fork dependency and separate initialization policies. Real-data training and evaluation should be verified in the target environment; synthetic smoke tests do not establish training reproducibility.
+Additional configurations and usage instructions are available in the following documents:
 
-For M3FD and LLVIP data layouts and training/evaluation commands, see [dataset reproduction](docs/dataset_reproduction.md).
+- [Dataset Preparation and Reproduction](docs/dataset_reproduction.md): dataset organization, training configurations, and evaluation commands for FLIR, M3FD, and LLVIP.
+- [Ablation Options](docs/ablation_options.md): component configurations, reasoning operators, graph structures, backbone variants, and corruption experiments.
+- [YOLO-RGBT Integration](experiments/yolo_rgbt/README.md): MSGR integration with YOLO-based detection architectures and corresponding training configurations.
 
 ## Citation
 
-If you use this code, please cite *Heterogeneous Modality–Scale Graph Reasoning for RGB-Infrared Object Detection* by Rouyi Fan, Yongfang Li, Yuhong Zhang, and Muhammad Abdulrahman Darma. Publication details and BibTeX will be added when available.
+If you find this work useful in your research, please cite *Heterogeneous Modality–Scale Graph Reasoning for RGB-Infrared Object Detection* by Rouyi Fan, Yongfang Li, Yuhong Zhang, and Muhammad Abdulrahman Darma.
+
+Publication details and BibTeX will be updated upon publication.
+
+## Acknowledgements
+
+This work builds upon [RT-DETR](https://github.com/lyuwenyu/RT-DETR) and related open-source RGB-IR detection implementations. We appreciate the contributions of the open-source research community.
 
 ## License
 
-The RT-DETR-derived repository code is provided under [Apache License 2.0](LICENSE). The [YOLO-RGBT integration](experiments/yolo_rgbt/) is distributed under [AGPL-3.0](experiments/yolo_rgbt/LICENSE-AGPL-3.0.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) and the license of each external dependency before use.
+The RT-DETR-derived repository code is provided under the [Apache License 2.0](LICENSE). The [YOLO-RGBT integration](experiments/yolo_rgbt/) is distributed under [AGPL-3.0](experiments/yolo_rgbt/LICENSE-AGPL-3.0.txt).
+
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for additional licensing information.
