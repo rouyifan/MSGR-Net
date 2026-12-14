@@ -1,8 +1,8 @@
-# MSGC-RTDETR
+# MSGR-Net
 
 本仓库提供 **模态尺度图校准 MSGC** 在 RGB-红外目标检测中的 PyTorch 实现。检测器基于 RT-DETRv2，并采用双流 ResNet-18-vd 主干。
 
-公开内容仅覆盖论文主模型在完整数据划分上的训练与评估。仓库不提供训练权重、ResNet-34 实验、消融变体、验证集筛除工具或历史探索模块。
+仓库提供主模型、受控消融、主干适配、YOLO 接口及退化实验代码，不提供训练权重或数据。实验命令见 [消融说明](docs/ablation_options.md) 和 [YOLO 接口说明](experiments/yolo_rgbt/README.md)。
 
 ## 方法概览
 
@@ -17,8 +17,8 @@ MSGC 在 P3、P4 和 P5 三个尺度上校准 RGB 与红外特征。
 ## 环境安装
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/MSGC-RTDETR.git
-cd MSGC-RTDETR
+git clone https://github.com/rouyifan/msgc.git
+cd msgc
 
 conda create -n msgc python=3.10 -y
 conda activate msgc
@@ -52,7 +52,7 @@ class_id center_x center_y width height
 
 坐标需要归一化到 `[0, 1]`。默认类别顺序为 `person`、`car` 和 `bicycle`。更换类别时，请同步修改数据配置中的 `class_names` 和 `num_classes`。
 
-本仓库不会排除任何训练集或验证集样本。
+训练与评估使用配置的数据集划分。
 
 ## 预训练初始化
 
@@ -99,10 +99,10 @@ bash scripts/eval_flir_r18.sh path/to/checkpoint.pth
 
 ## 公开范围
 
-本仓库仅发布 ResNet-18 MSGC 主模型及完整数据训练和评估路径，不包含训练权重、私有数据集、ResNet-34 实验、辅助探索模块、消融脚本或样本排除逻辑。
+仓库不包含训练权重和数据；实验配置与适用范围以各自的说明文件为准。
 
 ## 致谢与许可
 
-本项目在 RT-DETR 基础上开发，并沿用 Apache-2.0 许可证。感谢 RT-DETR 作者公开代码。
+RT-DETR 派生部分采用 Apache-2.0；YOLO-RGBT 接口及其派生配置采用 AGPL-3.0。详情见 [第三方说明](THIRD_PARTY_NOTICES.md)。
 
 论文正式发表后将补充引用信息。

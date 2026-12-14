@@ -1,0 +1,7 @@
+__include__: ['./rtdetrv2_r18vd_24e_flir3c_msgc.yml']
+
+output_dir: ./output/convnextv2_nano_flir
+
+DualPResNetFusion:
+  backbone_type: convnextv2_nano
+  convnextv2_pretrained_path: weights/convnextv2_nano_1k_224_ema.pt

@@ -1,0 +1,41 @@
+__include__: [
+  '../dataset/flir3c_dual_detection.yml',
+  '../runtime.yml',
+  './include/dataloader.yml',
+  './include/optimizer.yml',
+  './include/rtdetrv2_r50vd.yml',
+]
+
+output_dir: ./output/r50vd_flir
+RTDETR:
+  backbone: DualPResNetFusion
+  encoder: HybridEncoder
+  decoder: RTDETRTransformerv2
+DualPResNetFusion:
+  depth: 50
+  variant: d
+  return_idx: [1, 2, 3]
+  num_stages: 4
+  freeze_at: 0
+  freeze_norm: True
+  pretrained: True
+  fusion_type: msgc
+  msgc_hidden_dim: 128
+  msgc_groups: 16
+  msgc_layers: 1
+  msgc_rho_max: 0.15
+  msgc_rho_init: 0.02
+  msgc_edge_dropout: 0.1
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: 71
+  collate_fn:
+    type: DualModalBatchImageCollateFunction
+    stop_epoch: 71
+  total_batch_size: 16
+val_dataloader:
+  collate_fn:
+    type: DualModalBatchImageCollateFunction
+  total_batch_size: 32

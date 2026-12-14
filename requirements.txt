@@ -4,3 +4,5 @@ faster-coco-eval>=1.6.6
 PyYAML
 tensorboard
 scipy
+timm>=1.0.9
+opencv-python-headless
