@@ -37,8 +37,8 @@ Experiments cover FLIR, M3FD, and LLVIP using COCO-style AP, AP50, and AP75. Con
 ## Getting Started
 
 ```bash
-git clone https://github.com/rouyifan/msgc.git
-cd msgc
+git clone https://github.com/rouyifan/MSGR-Net.git
+cd MSGR-Net
 conda create -n msgr python=3.10 -y
 conda activate msgr
 pip install -r requirements.txt

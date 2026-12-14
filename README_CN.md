@@ -17,8 +17,8 @@ MSGC 在 P3、P4 和 P5 三个尺度上校准 RGB 与红外特征。
 ## 环境安装
 
 ```bash
-git clone https://github.com/rouyifan/msgc.git
-cd msgc
+git clone https://github.com/rouyifan/MSGR-Net.git
+cd MSGR-Net
 
 conda create -n msgc python=3.10 -y
 conda activate msgc
